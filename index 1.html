@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PetShopAzad | پت‌شاپ آزاد</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,system-ui,sans-serif;background:#eaeded;color:#0f1111;line-height:1.5}
+
+.top-bar{background:#131921;color:white;padding:0.5rem 1rem}
+.top-content{max-width:1500px;margin:0 auto;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.logo{font-size:1.4rem;font-weight:bold;display:flex;align-items:center;gap:0.5rem;cursor:pointer}
+.logo:hover{outline:1px solid white;padding:0.25rem}
+.location{display:flex;align-items:center;gap:0.3rem;font-size:0.8rem;cursor:pointer;padding:0.5rem}
+.search-box{flex:1;display:flex;min-width:300px}
+.search-select{background:#f3f3f3;border:none;padding:0.5rem 1rem;border-radius:0 4px 4px 0;cursor:pointer;color:#555;font-size:0.85rem}
+.search-input{flex:1;border:none;padding:0.65rem;font-size:1rem;outline:none}
+.search-btn{background:#febd69;border:none;padding:0.65rem 1.2rem;border-radius:4px 0 0 4px;cursor:pointer;font-size:1rem}
+.search-btn:hover{background:#f3a847}
+.nav-tools{display:flex;gap:1rem;align-items:center}
+.nav-item{cursor:pointer;padding:0.5rem;font-size:0.85rem}
+.nav-item:hover{outline:1px solid white}
+.nav-item small{display:block;font-size:0.7rem;color:#ccc}
+.nav-item strong{font-size:0.9rem}
+.cart{display:flex;align-items:center;gap:0.3rem;cursor:pointer;padding:0.5rem;position:relative}
+.cart:hover{outline:1px solid white}
+.cart-count{position:absolute;top:-5px;right:-5px;background:#f08804;color:white;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:bold}
+
+.sub-nav{background:#232f3e;color:white;padding:0.5rem 1rem;font-size:0.9rem}
+.sub-content{max-width:1500px;margin:0 auto;display:flex;gap:1.5rem;align-items:center;flex-wrap:wrap}
+.sub-item{cursor:pointer;padding:0.25rem;display:flex;align-items:center;gap:0.3rem}
+.sub-item:hover{outline:1px solid white}
+
+.hero-banner{background:linear-gradient(135deg,#232f3e,#131921);color:white;padding:2rem 1rem;text-align:center;position:relative;overflow:hidden}
+.hero-content{position:relative;z-index:1;max-width:1500px;margin:0 auto}
+.hero-badge{display:inline-block;background:#f08804;color:white;padding:0.5rem 1.5rem;border-radius:999px;font-weight:bold;margin-bottom:1rem}
+.hero-banner h1{font-size:2.5rem;margin-bottom:0.5rem}
+.hero-banner p{font-size:1.2rem;opacity:0.9;margin-bottom:1.5rem}
+
+.main-layout{max-width:1500px;margin:0 auto;display:flex;gap:1rem;padding:1rem}
+.sidebar{width:280px;background:white;border-radius:8px;padding:1rem;box-shadow:0 1px 3px rgba(0,0,0,0.1);height:fit-content;position:sticky;top:120px}
+.sidebar h3{font-size:1rem;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid #eee}
+.sidebar-section{margin-bottom:1.5rem}
+.sidebar-title{font-weight:bold;font-size:0.9rem;margin-bottom:0.5rem}
+.sidebar-item{display:flex;align-items:center;gap:0.5rem;padding:0.4rem 0;cursor:pointer;color:#565959;font-size:0.85rem}
+.sidebar-item:hover{color:#c7511f}
+.star-rating{color:#ffa41c;font-size:0.9rem}
+.price-range{display:flex;gap:0.5rem;margin-top:0.5rem}
+.price-range input{width:80px;padding:0.3rem;border:1px solid #cdcdcd;border-radius:4px;font-size:0.8rem}
+.price-btn{background:#f0c14b;border:1px solid #a88734;padding:0.3rem 0.8rem;border-radius:4px;cursor:pointer;font-size:0.8rem}
+
+.content{flex:1}
+.results-bar{background:white;padding:0.75rem 1rem;border-radius:8px;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+.sort-select{padding:0.4rem;border:1px solid #cdcdcd;border-radius:4px;background:#f0f2f2;font-size:0.85rem}
+
+.products-grid-amazon{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.amazon-card{background:white;border-radius:8px;padding:1rem;box-shadow:0 1px 3px rgba(0,0,0,0.1);transition:all 0.3s;cursor:pointer;display:flex;flex-direction:column}
+.amazon-card:hover{box-shadow:0 4px 12px rgba(0,0,0,0.15);transform:translateY(-2px)}
+.amazon-img{width:100%;height:200px;display:flex;align-items:center;justify-content:center;background:#f7f8f8;border-radius:4px;margin-bottom:0.75rem;font-size:4rem;position:relative}
+.amazon-badge{position:absolute;top:0.5rem;left:0.5rem;background:#b12704;color:white;padding:0.2rem 0.5rem;border-radius:4px;font-size:0.75rem;font-weight:bold}
+.amazon-prime{position:absolute;top:0.5rem;right:0.5rem;background:#00a8e1;color:white;padding:0.2rem 0.5rem;border-radius:4px;font-size:0.7rem;font-weight:bold}
+.amazon-title{font-size:0.95rem;color:#0f1111;margin-bottom:0.4rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.amazon-rating{display:flex;align-items:center;gap:0.3rem;margin-bottom:0.4rem}
+.amazon-stars{color:#ffa41c;font-size:0.85rem}
+.amazon-count{color:#007185;font-size:0.8rem}
+.amazon-price{font-size:1.3rem;font-weight:bold;color:#b12704;margin-bottom:0.3rem}
+.amazon-price .currency{font-size:0.75rem;vertical-align:super}
+.amazon-old-price{color:#565959;text-decoration:line-through;font-size:0.85rem}
+.amazon-save{color:#b12704;font-size:0.8rem;margin-bottom:0.5rem}
+.amazon-delivery{font-size:0.8rem;color:#565959;margin-bottom:0.5rem}
+.amazon-delivery span{color:#007185;font-weight:500}
+.amazon-btn{background:#ffd814;border:1px solid #fcd200;padding:0.5rem;border-radius:999px;text-align:center;font-size:0.85rem;cursor:pointer;margin-top:auto;transition:all 0.2s}
+.amazon-btn:hover{background:#f7ca00}
+.amazon-btn.secondary{background:#ffa41c;border-color:#ff8f00}
+.amazon-btn.secondary:hover{background:#fa8900}
+
+.vet-section{background:white;border-radius:8px;padding:2rem;margin:1rem auto;max-width:1500px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+.vet-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem}
+.vet-avatar{width:80px;height:80px;border-radius:50%;background:#232f3e;display:flex;align-items:center;justify-content:center;font-size:2.5rem;color:white}
+.vet-info h2{font-size:1.5rem;margin-bottom:0.3rem}
+.vet-info p{color:#565959}
+.vet-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;margin-top:1.5rem}
+.vet-card{background:#f7f8f8;padding:1.5rem;border-radius:8px;border-right:4px solid #f08804}
+.vet-card h4{color:#232f3e;margin-bottom:0.5rem;font-size:1rem}
+.vet-card p{color:#565959;font-size:0.9rem;line-height:1.6}
+.contact-btn{background:#ff8f00;color:white;padding:0.75rem 2rem;border-radius:999px;border:none;font-weight:bold;cursor:pointer;font-size:1rem;margin-top:1rem;display:inline-block;text-decoration:none}
+.contact-btn:hover{background:#e67e00}
+
+.admin-login{background:white;max-width:400px;margin:3rem auto;padding:2rem;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+.admin-login h2{text-align:center;margin-bottom:1.5rem;color:#232f3e}
+.admin-input{width:100%;padding:0.75rem;margin-bottom:1rem;border:1px solid #cdcdcd;border-radius:4px;font-size:1rem}
+.admin-btn{width:100%;background:#f08804;color:white;padding:0.75rem;border:none;border-radius:4px;font-size:1rem;font-weight:bold;cursor:pointer}
+.admin-btn:hover{background:#e67e00}
+.admin-error{color:#b12704;text-align:center;margin-top:0.5rem;font-size:0.9rem}
+
+.admin-panel{display:none}
+.admin-panel.active{display:block}
+.admin-header{background:#232f3e;color:white;padding:1rem;display:flex;justify-content:space-between;align-items:center}
+.admin-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;padding:1rem}
+.admin-stat-card{background:white;padding:1.5rem;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+.admin-stat-number{font-size:2rem;font-weight:bold;color:#f08804}
+.admin-table{width:100%;background:white;border-radius:8px;overflow:hidden;margin:1rem;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+.admin-table th{background:#f3f3f3;padding:1rem;text-align:right;font-size:0.85rem}
+.admin-table td{padding:0.75rem 1rem;border-bottom:1px solid #eee;font-size:0.9rem}
+.admin-table tr:hover{background:#f7f8f8}
+.admin-action-btn{padding:0.4rem 0.8rem;border-radius:4px;border:none;cursor:pointer;font-size:0.8rem;margin:0 0.2rem}
+.admin-edit{background:#f08804;color:white}
+.admin-delete{background:#b12704;color:white}
+.add-product-form{background:white;padding:2rem;border-radius:8px;margin:1rem;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+.form-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-bottom:1rem}
+.form-input{width:100%;padding:0.75rem;border:1px solid #cdcdcd;border-radius:4px;font-size:0.9rem}
+.form-label{display:block;margin-bottom:0.3rem;font-size:0.9rem;color:#565959;font-weight:500}
+
+.admin-tabs{display:flex;gap:0.5rem;padding:1rem;background:#f7f8f8;border-bottom:1px solid #eee;overflow-x:auto}
+.admin-tab{padding:0.6rem 1.2rem;border:none;background:white;border-radius:999px;cursor:pointer;font-size:0.85rem;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+.admin-tab.active{background:#f08804;color:white}
+.admin-tab:hover{background:#e67e00;color:white}
+.admin-section{display:none;padding:1rem}
+.admin-section.active{display:block}
+
+.content-editor{background:white;padding:2rem;border-radius:8px;margin:1rem;box-shadow:0 1px 3px rgba(0,0,0,0.1)}
+.editor-field{margin-bottom:1.5rem}
+.editor-field label{display:block;margin-bottom:0.5rem;font-weight:bold;color:#232f3e}
+.editor-field input,.editor-field textarea{width:100%;padding:0.75rem;border:1px solid #cdcdcd;border-radius:4px;font-size:0.95rem;font-family:inherit}
+.editor-field textarea{min-height:100px;resize:vertical}
+.category-manager{display:flex;gap:0.5rem;flex-wrap:wrap;margin:1rem 0}
+.category-tag{background:#f3f3f3;padding:0.4rem 0.8rem;border-radius:999px;font-size:0.85rem;display:flex;align-items:center;gap:0.3rem}
+.category-tag button{background:none;border:none;cursor:pointer;color:#b12704;font-size:1rem}
+.add-cat-form{display:flex;gap:0.5rem;margin-top:1rem}
+.add-cat-form input{flex:1;padding:0.6rem;border:1px solid #cdcdcd;border-radius:4px}
+.json-export{background:#f7f8f8;padding:1rem;border-radius:8px;font-family:monospace;font-size:0.8rem;max-height:300px;overflow:auto;border:1px solid #ddd}
+
+.footer-back{background:#37475a;color:white;text-align:center;padding:1rem;cursor:pointer;font-size:0.9rem}
+.footer-back:hover{background:#485769}
+.footer-main{background:#232f3e;color:white;padding:2rem 1rem}
+.footer-content{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem}
+.footer-col h4{font-size:1rem;margin-bottom:1rem}
+.footer-col a{display:block;color:#ddd;text-decoration:none;padding:0.3rem 0;font-size:0.9rem}
+.footer-col a:hover{text-decoration:underline}
+.footer-bottom{background:#131921;color:#ddd;text-align:center;padding:1rem;font-size:0.85rem;border-top:1px solid #37475a}
+
+.modal{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.6);z-index:1000;justify-content:center;align-items:center;padding:1rem}
+.modal.active{display:flex}
+.modal-content{background:white;border-radius:8px;max-width:900px;width:100%;max-height:90vh;overflow-y:auto;position:relative}
+.modal-close{position:absolute;top:1rem;left:1rem;background:#f3f3f3;border:none;width:2.5rem;height:2.5rem;border-radius:50%;cursor:pointer;font-size:1.25rem;z-index:10}
+.modal-body{padding:2rem}
+.modal-img{width:100%;height:350px;display:flex;align-items:center;justify-content:center;background:#f7f8f8;border-radius:8px;margin-bottom:1.5rem;font-size:6rem}
+
+@media(max-width:768px){
+.sidebar{display:none}
+.main-layout{padding:0.5rem}
+.products-grid-amazon{grid-template-columns:repeat(2,1fr);gap:0.5rem}
+.amazon-card{padding:0.75rem}
+.hero-banner h1{font-size:1.5rem}
+.search-box{min-width:200px;order:3;width:100%;margin-top:0.5rem}
+.nav-tools{order:2}
+.admin-tabs{padding:0.5rem}
+}
+</style>
+</head>
+<body>
+
+<header class="top-bar">
+<div class="top-content">
+<div class="logo" onclick="showHome()">
+🐾 <span id="siteName">PetShopAzad</span>
+</div>
+<div class="location">
+📍 <div><small>ارسال به</small><strong id="headerCity">تهران</strong></div>
+</div>
+<div class="search-box">
+<input type="text" class="search-input" placeholder="جستجوی محصولات..." id="searchInput" onkeypress="if(event.key==='Enter')doSearch()">
+<button class="search-btn" onclick="doSearch()">🔍</button>
+<select class="search-select" id="searchCategory">
+<option value="all">همه</option>
+</select>
+</div>
+<div class="nav-tools">
+<div class="nav-item" onclick="showVet()">
+<small>سلامت حیوان</small>
+<strong>مطب دامپزشکی</strong>
+</div>
+<div class="nav-item" onclick="showAdminPanel()">
+<small>مدیریت</small>
+<strong>پنل ادمین</strong>
+</div>
+<div class="cart" onclick="showCart()">
+🛒 <strong>سبد</strong>
+<span class="cart-count" id="cartCount">0</span>
+</div>
+</div>
+</div>
+</header>
+
+<nav class="sub-nav">
+<div class="sub-content" id="subNavContent">
+<div class="sub-item" onclick="toggleSidebar()">☰ همه</div>
+<div class="sub-item" onclick="filterCategory('غذا')">🍖 غذا و خوراک</div>
+<div class="sub-item" onclick="filterCategory('بهداشت و نظافت')">✨ بهداشت</div>
+<div class="sub-item" onclick="filterCategory('دارو و مکمل')">💊 دارو</div>
+<div class="sub-item" onclick="filterCategory('لوازم جانبی')">📦 لوازم</div>
+<div class="sub-item" onclick="filterCategory('اسباب‌بازی')">🎾 اسباب‌بازی</div>
+<div class="sub-item" onclick="showVet()">🏥 ویزیت آنلاین</div>
+</div>
+</nav>
+
+<section class="hero-banner" id="heroSection">
+<div class="hero-content">
+<div class="hero-badge" id="heroBadge">⭐ فروشگاه منتخب دامپزشکی</div>
+<h1 id="heroTitle">PetShopAzad - پت‌شاپ آزاد</h1>
+<p id="heroSubtitle">محصولات با کیفیت با مشاوره تخصصی دامپزشک + ارسال فوری</p>
+<button class="search-btn" style="font-size:1.1rem;padding:0.75rem 2rem" onclick="showProducts()">مشاهده محصولات</button>
+</div>
+</section>
+
+<div id="mainApp"></div>
+
+<div id="productModal" class="modal" onclick="if(event.target===this)closeModal()">
+<div class="modal-content">
+<button class="modal-close" onclick="closeModal()">×</button>
+<div id="modalBody"></div>
+</div>
+</div>
+
+<footer>
+<div class="footer-back" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲ بازگشت به بالا</div>
+<div class="footer-main">
+<div class="footer-content">
+<div class="footer-col">
+<h4>🐾 <span class="site-name">PetShopAzad</span></h4>
+<a href="#" onclick="showHome();return false">صفحه اصلی</a>
+<a href="#" onclick="showProducts();return false">محصولات</a>
+<a href="#" onclick="showVet();return false">مطب دامپزشکی</a>
+<a href="#" onclick="showAdminPanel();return false">پنل مدیریت</a>
+</div>
+<div class="footer-col">
+<h4>دسته‌بندی‌ها</h4>
+<div id="footerCategories"></div>
+</div>
+<div class="footer-col">
+<h4>خدمات دامپزشکی</h4>
+<a href="#" onclick="showVet();return false">ویزیت آنلاین</a>
+<a href="#" onclick="showVet();return false">مشاوره تلفنی</a>
+<a href="#" onclick="showVet();return false">واکسیناسیون</a>
+<a href="#" onclick="showVet();return false">جراحی</a>
+</div>
+<div class="footer-col">
+<h4>تماس با ما</h4>
+<a href="#" id="footerPhone">📞 0912-345-6789</a>
+<a href="#" id="footerAddress">📍 تهران، خیابان آزادی</a>
+<a>🕐 هر روز 9 صبح تا 9 شب</a>
+<a href="https://instagram.com/petshopazad" id="footerInsta">📷 اینستاگرام</a>
+</div>
+</div>
+</div>
+<div class="footer-bottom">
+<p><span class="site-name">PetShopAzad</span> © 2025 - فروشگاه محصولات حیوانات خانگی با مشاوره دامپزشکی</p>
+</div>
+</footer>
+
+<script>
+let siteSettings = JSON.parse(localStorage.getItem('petshopazad_settings')) || {
+    name: 'PetShopAzad',
+    phone: '0912-345-6789',
+    address: 'تهران، خیابان آزادی',
+    city: 'تهران',
+    heroTitle: 'PetShopAzad - پت‌شاپ آزاد',
+    heroSubtitle: 'محصولات با کیفیت با مشاوره تخصصی دامپزشک + ارسال فوری',
+    heroBadge: '⭐ فروشگاه منتخب دامپزشکی',
+    instagram: 'https://instagram.com/petshopazad',
+    adminPassword: 'azad2025'
+};
+
+let categories = JSON.parse(localStorage.getItem('petshopazad_categories')) || [
+    {name:'غذا',icon:'🍖'},{name:'بهداشت و نظافت',icon:'✨'},
+    {name:'دارو و مکمل',icon:'💊'},{name:'لوازم جانبی',icon:'📦'},
+    {name:'اسباب‌بازی',icon:'🎾'},{name:'تجهیزات دامپزشکی',icon:'🏥'}
+];
+
+let products = JSON.parse(localStorage.getItem('petshopazad_products')) || [
+{id:1,name:"غذای خشک سگ بالغ رویال کنین 15kg",price:2850000,original_price:3200000,image:"🐕",category:"غذا",animal:"سگ",description:"غذای خشک باکیفیت برای سگ‌های بالغ، حاوی پروتئین بالا و مواد معدنی ضروری. توصیه شده توسط دامپزشک.",store:"PetShopAzad",link:"#",badge:"پرفروش",rating:4.8,reviews:124,prime:true,delivery:"فردا"},
+{id:2,name:"کنسرو گربه گوساله و مرغ 400g",price:185000,original_price:220000,image:"🐈",category:"غذا",animal:"گربه",description:"کنسرو گربه با طعم گوساله و مرغ، مناسب برای تمام نژادها. بدون نگهدارنده.",store:"PetShopAzad",link:"#",badge:"جدید",rating:4.5,reviews:67,prime:true,delivery:"فردا"},
+{id:3,name:"شامپو سگ ضد حساسیت 500ml",price:320000,original_price:380000,image:"🐕",category:"بهداشت و نظافت",animal:"سگ",description:"شامپو ملایم برای پوست‌های حساس، بدون سولفات و پارابن. تایید شده توسط دامپزشک.",store:"PetShopAzad",link:"#",badge:null,rating:4.7,reviews:89,prime:true,delivery:"2 روز"},
+{id:4,name:"قلاده چرمی سگ سایز بزرگ",price:450000,original_price:520000,image:"🐕",category:"لوازم جانبی",animal:"سگ",description:"قلاده چرم طبیعی با دوام بالا، مناسب نژادهای بزرگ. ضد حساسیت.",store:"PetShopAzad",link:"#",badge:"تخفیف",rating:4.6,reviews:45,prime:false,delivery:"3 روز"},
+{id:5,name:"دان پرنده طوطی سانان 1kg",price:125000,original_price:145000,image:"🐦",category:"غذا",animal:"پرنده",description:"مخلوط دانه مخصوص طوطی سانان، غنی از ویتامین A و D.",store:"PetShopAzad",link:"#",badge:null,rating:4.4,reviews:34,prime:true,delivery:"فردا"},
+{id:6,name:"مکمل کلسیم گربه 60 عددی",price:195000,original_price:230000,image:"🐈",category:"دارو و مکمل",animal:"گربه",description:"قرص کلسیم برای استخوان‌سازی و سلامت دندان گربه. نسخه دامپزشک.",store:"PetShopAzad",link:"#",badge:"پرفروش",rating:4.9,reviews:156,prime:true,delivery:"فردا"},
+{id:7,name:"تشک ارتوپدی سگ بزرگ",price:890000,original_price:1100000,image:"🐕",category:"لوازم جانبی",animal:"سگ",description:"تشک حافظه‌دار ارتوپدی برای سگ‌های مسن و بزرگ. ضد آب.",store:"PetShopAzad",link:"#",badge:"تخفیف ویژه",rating:4.7,reviews:78,prime:true,delivery:"2 روز"},
+{id:8,name:"اسباب‌بازی توپ طنابی سگ",price:85000,original_price:120000,image:"🐕",category:"اسباب‌بازی",animal:"سگ",description:"توپ طنابی مقاوم برای بازی و تقویت دندان. غیر سمی.",store:"PetShopAzad",link:"#",badge:null,rating:4.3,reviews:23,prime:true,delivery:"فردا"},
+{id:9,name:"قطره ضد انگل گربه فرانت‌لاین",price:340000,original_price:390000,image:"🐈",category:"دارو و مکمل",animal:"گربه",description:"قطره ضد کک و کنه با اثر ۳ ماهه. نیاز به تجویز دامپزشک.",store:"PetShopAzad",link:"#",badge:"پرفروش",rating:4.8,reviews:201,prime:true,delivery:"فردا"},
+{id:10,name:"غذای ماهی آب شیرین 250g",price:95000,original_price:110000,image:"🐠",category:"غذا",animal:"ماهی",description:"دانه‌های شناور مخصوص ماهی‌های آب شیرین. غنی از اسپیرولینا.",store:"PetShopAzad",link:"#",badge:"جدید",rating:4.2,reviews:12,prime:true,delivery:"2 روز"}
+];
+
+let cart = JSON.parse(localStorage.getItem('petshopazad_cart')) || [];
+let orders = JSON.parse(localStorage.getItem('petshopazad_orders')) || [];
+let currentFilter = {category:'all',animal:'all',search:'',minPrice:'',maxPrice:''};
+let isAdmin = false;
+let editingProductId = null;
+
+function init(){
+    updateSiteContent();
+    updateCategorySelects();
+    updateCartCount();
+    showHome();
+}
+
+function updateSiteContent(){
+    document.getElementById('siteName').textContent = siteSettings.name;
+    document.getElementById('headerCity').textContent = siteSettings.city;
+    document.getElementById('heroTitle').textContent = siteSettings.heroTitle;
+    document.getElementById('heroSubtitle').textContent = siteSettings.heroSubtitle;
+    document.getElementById('heroBadge').textContent = siteSettings.heroBadge;
+    document.getElementById('footerPhone').textContent = '📞 ' + siteSettings.phone;
+    document.getElementById('footerPhone').href = 'tel:' + siteSettings.phone.replace(/-/g,'');
+    document.getElementById('footerAddress').textContent = '📍 ' + siteSettings.address;
+    document.getElementById('footerInsta').href = siteSettings.instagram;
+    document.querySelectorAll('.site-name').forEach(el => el.textContent = siteSettings.name);
+
+    const footerCats = document.getElementById('footerCategories');
+    footerCats.innerHTML = categories.map(c => 
+        `<a href="#" onclick="filterCategory('${c.name}');return false">${c.icon} ${c.name}</a>`
+    ).join('');
+
+    const subNav = document.getElementById('subNavContent');
+    subNav.innerHTML = `<div class="sub-item" onclick="toggleSidebar()">☰ همه</div>` + 
+        categories.map(c => `<div class="sub-item" onclick="filterCategory('${c.name}')">${c.icon} ${c.name}</div>`).join('') +
+        `<div class="sub-item" onclick="showVet()">🏥 ویزیت آنلاین</div>`;
+}
+
+function updateCategorySelects(){
+    const searchCat = document.getElementById('searchCategory');
+    searchCat.innerHTML = '<option value="all">همه</option>' + 
+        categories.map(c => `<option value="${c.name}">${c.name}</option>`).join('');
+}
+
+function saveProducts(){localStorage.setItem('petshopazad_products',JSON.stringify(products))}
+function saveCart(){localStorage.setItem('petshopazad_cart',JSON.stringify(cart));updateCartCount()}
+function saveSettings(){localStorage.setItem('petshopazad_settings',JSON.stringify(siteSettings))}
+function saveCategories(){localStorage.setItem('petshopazad_categories',JSON.stringify(categories))}
+function saveOrders(){localStorage.setItem('petshopazad_orders',JSON.stringify(orders))}
+
+function updateCartCount(){document.getElementById('cartCount').textContent=cart.length}
+function formatPrice(p){return p.toLocaleString('fa-IR')}
+
+function getFiltered(){
+    return products.filter(p=>{
+        if(currentFilter.category!=='all'&&p.category!==currentFilter.category)return false;
+        if(currentFilter.animal!=='all'&&p.animal!==currentFilter.animal&&p.animal!=='همه')return false;
+        if(currentFilter.search&&!p.name.toLowerCase().includes(currentFilter.search.toLowerCase()))return false;
+        if(currentFilter.minPrice&&p.price<parseInt(currentFilter.minPrice))return false;
+        if(currentFilter.maxPrice&&p.price>parseInt(currentFilter.maxPrice))return false;
+        return true;
+    });
+}
+
+function renderStars(rating){
+    let stars='';
+    for(let i=1;i<=5;i++){
+        if(i<=Math.floor(rating))stars+='★';
+        else if(i===Math.ceil(rating)&&!Number.isInteger(rating))stars+='⯪';
+        else stars+='☆';
+    }
+    return stars;
+}
+
+function renderAmazonCard(p){
+    const discount=p.original_price>p.price?Math.round(((p.original_price-p.price)/p.original_price)*100):0;
+    return`<div class="amazon-card" onclick="showDetail(${p.id})">
+<div class="amazon-img">${p.image}
+${p.badge?`<span class="amazon-badge">${p.badge}</span>`:''}
+${p.prime?`<span class="amazon-prime">prime ✓</span>`:''}
+</div>
+<div class="amazon-title">${p.name}</div>
+<div class="amazon-rating">
+<span class="amazon-stars">${renderStars(p.rating)}</span>
+<span class="amazon-count">${p.reviews}</span>
+</div>
+<div class="amazon-price">
+<span class="currency">تومان</span> ${formatPrice(p.price)}
+</div>
+${discount>0?`<div class="amazon-old-price">قیمت قبلی: ${formatPrice(p.original_price)}</div><div class="amazon-save">شما ${discount}% صرفه‌جویی می‌کنید</div>`:''}
+<div class="amazon-delivery">ارسال <span>${p.delivery}</span> | رایگان برای سفارش بالای ۵۰۰ هزار</div>
+<button class="amazon-btn" onclick="event.stopPropagation();addToCart(${p.id})">🛒 افزودن به سبد</button>
+</div>`;
+}
+
+function showHome(){
+    document.getElementById('heroSection').style.display='block';
+    const featured=products.slice(0,8);
+    document.getElementById('mainApp').innerHTML=`<div class="main-layout">
+<aside class="sidebar" id="sidebar">
+<h3>🔍 فیلترها</h3>
+<div class="sidebar-section">
+<div class="sidebar-title">دسته‌بندی</div>
+${categories.map(c=>`<div class="sidebar-item" onclick="filterCategory('${c.name}')">${c.icon} ${c.name}</div>`).join('')}
+</div>
+<div class="sidebar-section">
+<div class="sidebar-title">امتیاز</div>
+<div class="sidebar-item"><span class="star-rating">★★★★☆</span> و بالاتر</div>
+</div>
+<div class="sidebar-section">
+<div class="sidebar-title">محدوده قیمت</div>
+<div class="price-range">
+<input type="number" placeholder="از" id="minP">
+<input type="number" placeholder="تا" id="maxP">
+</div>
+<button class="price-btn" onclick="applyPrice()">اعمال</button>
+</div>
+</aside>
+<div class="content">
+<div class="results-bar">
+<h2>🔥 پرفروش‌ترین‌ها</h2>
+<select class="sort-select" onchange="sortProducts(this.value)">
+<option value="popular">محبوب‌ترین</option>
+<option value="price-low">قیمت: کم به زیاد</option>
+<option value="price-high">قیمت: زیاد به کم</option>
+<option value="newest">جدیدترین</option>
+</select>
+</div>
+<div class="products-grid-amazon">${featured.map(p=>renderAmazonCard(p)).join('')}</div>
+</div>
+</div>
+${renderVetSection()}`;
+}
+
+function renderVetSection(){
+    return`<section class="vet-section">
+<div class="vet-header">
+<div class="vet-avatar">👨‍⚕️</div>
+<div class="vet-info">
+<h2>دکتر آزاد - دامپزشک</h2>
+<p>مشاوره تخصصی | ویزیت آنلاین | نسخه‌نویسی</p>
+</div>
+</div>
+<div class="vet-details">
+<div class="vet-card">
+<div class="icon">📞</div>
+<h4>مشاوره تلفنی</h4>
+<p>با یک تماس ساده مشکل حیوان خانگی خود را از دامپزشک بپرسید.</p>
+<a href="tel:${siteSettings.phone.replace(/-/g,'')}" class="contact-btn">تماس: ${siteSettings.phone}</a>
+</div>
+<div class="vet-card">
+<div class="icon">💬</div>
+<h4>ویزیت آنلاین</h4>
+<p>ارسال عکس و توضیحات از طریق واتساپ.</p>
+<a href="https://wa.me/98${siteSettings.phone.replace(/-/g,'').substring(1)}" class="contact-btn" style="background:#25d366">واتساپ</a>
+</div>
+<div class="vet-card">
+<div class="icon">🏥</div>
+<h4>مطب دامپزشکی</h4>
+<p>ویزیت حضوری، واکسیناسیون، جراحی.</p>
+<p style="margin-top:0.5rem;color:#565959;font-size:0.85rem">📍 ${siteSettings.address}</p>
+</div>
+<div class="vet-card">
+<div class="icon">🚚</div>
+<h4>ارسال فوری</h4>
+<p>ارسال محصولات با مشاوره رایگان.</p>
+</div>
+</div>
+</section>`;
+}
+
+function showProducts(){
+    document.getElementById('heroSection').style.display='none';
+    const filtered=getFiltered();
+    document.getElementById('mainApp').innerHTML=`<div class="main-layout">
+<aside class="sidebar" id="sidebar">
+<h3>🔍 فیلترها</h3>
+<div class="sidebar-section">
+<div class="sidebar-title">دسته‌بندی</div>
+<div class="sidebar-item" onclick="filterCategory('all')">🐾 همه</div>
+${categories.map(c=>`<div class="sidebar-item" onclick="filterCategory('${c.name}')">${c.icon} ${c.name}</div>`).join('')}
+</div>
+<div class="sidebar-section">
+<div class="sidebar-title">نوع حیوان</div>
+<div class="sidebar-item" onclick="filterAnimal('سگ')">🐕 سگ</div>
+<div class="sidebar-item" onclick="filterAnimal('گربه')">🐈 گربه</div>
+<div class="sidebar-item" onclick="filterAnimal('پرنده')">🐦 پرنده</div>
+<div class="sidebar-item" onclick="filterAnimal('ماهی')">🐠 ماهی</div>
+</div>
+<div class="sidebar-section">
+<div class="sidebar-title">محدوده قیمت</div>
+<div class="price-range">
+<input type="number" placeholder="از" id="minP" value="${currentFilter.minPrice}">
+<input type="number" placeholder="تا" id="maxP" value="${currentFilter.maxPrice}">
+</div>
+<button class="price-btn" onclick="applyPrice()">اعمال</button>
+</div>
+</aside>
+<div class="content">
+<div class="results-bar">
+<h2>${filtered.length} محصول یافت شد</h2>
+<select class="sort-select" onchange="sortProducts(this.value)">
+<option value="popular">محبوب‌ترین</option>
+<option value="price-low">قیمت: کم به زیاد</option>
+<option value="price-high">قیمت: زیاد به کم</option>
+<option value="newest">جدیدترین</option>
+</select>
+</div>
+${filtered.length===0?'<div style="text-align:center;padding:3rem;color:#565959">😕 محصولی یافت نشد</div>':`<div class="products-grid-amazon">${filtered.map(p=>renderAmazonCard(p)).join('')}</div>`}
+</div>
+</div>`;
+}
+
+function showDetail(id){
+    const p=products.find(x=>x.id===id);
+    if(!p)return;
+    const discount=p.original_price>p.price?Math.round(((p.original_price-p.price)/p.original_price)*100):0;
+    document.getElementById('modalBody').innerHTML=`<div class="modal-body">
+<div class="modal-img">${p.image}</div>
+<div style="display:flex;gap:0.5rem;margin-bottom:1rem">
+<span style="background:#f3f3f3;padding:0.3rem 0.8rem;border-radius:999px;font-size:0.85rem">${p.category}</span>
+<span style="background:#f3f3f3;padding:0.3rem 0.8rem;border-radius:999px;font-size:0.85rem">${p.animal}</span>
+</div>
+<h2 style="font-size:1.8rem;margin-bottom:0.5rem">${p.name}</h2>
+<div class="amazon-rating" style="margin-bottom:1rem">
+<span class="amazon-stars" style="font-size:1.2rem">${renderStars(p.rating)}</span>
+<span style="color:#007185">${p.reviews} نظر</span>
+</div>
+<div style="border-top:1px solid #eee;border-bottom:1px solid #eee;padding:1.5rem 0;margin:1.5rem 0">
+<div style="font-size:2.5rem;font-weight:bold;color:#b12704">
+<span style="font-size:1rem;vertical-align:super">تومان</span> ${formatPrice(p.price)}
+</div>
+${discount>0?`<div style="color:#565959;text-decoration:line-through;font-size:1.1rem">قیمت قبلی: ${formatPrice(p.original_price)}</div><div style="color:#b12704;margin-top:0.5rem">💰 ${formatPrice(p.original_price-p.price)} صرفه‌جویی (${discount}%)</div>`:''}
+${p.prime?'<div style="margin-top:1rem;color:#00a8e1;font-weight:bold">✓ Prime - ارسال فوری</div>':''}
+</div>
+<p style="color:#565959;line-height:1.8;margin-bottom:1.5rem">${p.description}</p>
+<div style="background:#f7f8f8;padding:1rem;border-radius:8px;margin-bottom:1.5rem">
+<strong>🏪 فروشنده:</strong> ${p.store}<br>
+<strong>🚚 ارسال:</strong> ${p.delivery}<br>
+<strong>📞 مشاوره:</strong> <a href="tel:${siteSettings.phone.replace(/-/g,'')}" style="color:#007185">${siteSettings.phone}</a>
+</div>
+<button class="amazon-btn" style="width:100%;padding:1rem;font-size:1.1rem" onclick="addToCart(${p.id});closeModal()">🛒 افزودن به سبد</button>
+<button class="amazon-btn secondary" style="width:100%;margin-top:0.5rem;padding:1rem;font-size:1.1rem" onclick="window.open('https://wa.me/98${siteSettings.phone.replace(/-/g,'').substring(1)}?text=سلام، درباره محصول ${encodeURIComponent(p.name)} سوال دارم')">💬 مشاوره با دامپزشک</button>
+</div>`;
+    document.getElementById('productModal').classList.add('active');
+}
+
+function closeModal(){document.getElementById('productModal').classList.remove('active')}
+
+function addToCart(id){
+    cart.push(id);
+    saveCart();
+    alert('✅ محصول به سبد اضافه شد!');
+}
+
+function showCart(){
+    if(cart.length===0){alert('🛒 سبد خرید خالی است');return;}
+    const cartProducts=cart.map(id=>products.find(p=>p.id===id)).filter(Boolean);
+    const total=cartProducts.reduce((sum,p)=>sum+p.price,0);
+    const order = {id:Date.now(),items:cartProducts.map(p=>({id:p.id,name:p.name,price:p.price})),total:total,date:new Date().toLocaleString('fa-IR'),status:'pending'};
+    orders.push(order);
+    saveOrders();
+    alert(`🛒 سبد خرید:
+${cartProducts.map(p=>`• ${p.name} - ${formatPrice(p.price)}`).join('
+')}
+
+💰 جمع: ${formatPrice(total)} تومان
+
+📞 برای ثبت سفارش تماس بگیرید:
+${siteSettings.phone}`);
+    cart=[];
+    saveCart();
+}
+
+function showVet(){
+    document.getElementById('heroSection').style.display='none';
+    document.getElementById('mainApp').innerHTML=renderVetSection();
+}
+
+function showAdminPanel(){
+    document.getElementById('heroSection').style.display='none';
+    if(!isAdmin){
+        document.getElementById('mainApp').innerHTML=`<div class="admin-login">
+<h2>🔐 ورود به پنل مدیریت</h2>
+<input type="password" class="admin-input" placeholder="رمز عبور" id="adminPass" onkeypress="if(event.key==='Enter')checkAdmin()">
+<button class="admin-btn" onclick="checkAdmin()">ورود</button>
+<div class="admin-error" id="adminError"></div>
+</div>`;
+    }else{
+        showAdminDashboard();
+    }
+}
+
+function checkAdmin(){
+    const pass=document.getElementById('adminPass').value;
+    if(pass===siteSettings.adminPassword){
+        isAdmin=true;
+        showAdminDashboard();
+    }else{
+        document.getElementById('adminError').textContent='❌ رمز عبور اشتباه است';
+    }
+}
+
+function showAdminDashboard(){
+    document.getElementById('mainApp').innerHTML=`<div class="admin-panel active">
+<div class="admin-header">
+<h2>⚙️ پنل مدیریت ${siteSettings.name}</h2>
+<button onclick="isAdmin=false;showHome()" style="background:none;border:1px solid white;color:white;padding:0.5rem 1rem;border-radius:4px;cursor:pointer">خروج</button>
+</div>
+<div class="admin-tabs">
+<button class="admin-tab active" onclick="switchAdminTab('products',this)">📦 محصولات</button>
+<button class="admin-tab" onclick="switchAdminTab('content',this)">📝 محتوای سایت</button>
+<button class="admin-tab" onclick="switchAdminTab('categories',this)">🏷️ دسته‌بندی‌ها</button>
+<button class="admin-tab" onclick="switchAdminTab('orders',this)">📋 سفارشات</button>
+<button class="admin-tab" onclick="switchAdminTab('settings',this)">⚙️ تنظیمات</button>
+<button class="admin-tab" onclick="switchAdminTab('backup',this)">💾 پشتیبان</button>
+</div>
+
+<div class="admin-section active" id="tab-products">
+<div class="add-product-form">
+<h3 style="margin-bottom:1rem">${editingProductId ? '✏️ ویرایش محصول' : '➕ افزودن محصول جدید'}</h3>
+<div class="form-row">
+<div><label class="form-label">نام محصول</label><input type="text" class="form-input" id="newName" placeholder="مثال: غذای خشک سگ"></div>
+<div><label class="form-label">قیمت (تومان)</label><input type="number" class="form-input" id="newPrice" placeholder="250000"></div>
+</div>
+<div class="form-row">
+<div><label class="form-label">قیمت قبلی</label><input type="number" class="form-input" id="newOldPrice" placeholder="برای تخفیف"></div>
+<div><label class="form-label">دسته‌بندی</label><select class="form-input" id="newCat">${categories.map(c => `<option>${c.name}</option>`).join('')}</select></div>
+</div>
+<div class="form-row">
+<div><label class="form-label">نوع حیوان</label><select class="form-input" id="newAnimal"><option>سگ</option><option>گربه</option><option>پرنده</option><option>ماهی</option><option>جوندگان</option><option>همه</option></select></div>
+<div><label class="form-label">ایموجی</label><input type="text" class="form-input" id="newImage" value="🐾" maxlength="2"></div>
+</div>
+<div class="form-row">
+<div><label class="form-label">برچسب</label><select class="form-input" id="newBadge"><option value="">بدون</option><option>پرفروش</option><option>جدید</option><option>تخفیف</option><option>تخفیف ویژه</option></select></div>
+<div><label class="form-label">امتیاز</label><input type="number" class="form-input" id="newRating" value="5" min="1" max="5" step="0.1"></div>
+</div>
+<div class="form-row">
+<div style="grid-column:1/-1"><label class="form-label">توضیحات</label><textarea class="form-input" id="newDesc" rows="3" placeholder="توضیحات محصول..."></textarea></div>
+</div>
+<button class="admin-btn" onclick="${editingProductId ? 'updateProduct()' : 'addProduct()'}" style="margin-top:1rem">${editingProductId ? '💾 ذخیره' : '✅ افزودن'}</button>
+${editingProductId ? `<button class="admin-btn" onclick="cancelEdit()" style="margin-top:0.5rem;background:#565959">❌ انصراف</button>` : ''}
+</div>
+<table class="admin-table" style="width:calc(100% - 2rem);margin:1rem">
+<thead><tr><th>ID</th><th>نام</th><th>قیمت</th><th>دسته</th><th>عملیات</th></tr></thead>
+<tbody>${products.map(p=>`<tr><td>${p.id}</td><td>${p.name}</td><td>${formatPrice(p.price)}</td><td>${p.category}</td><td><button class="admin-action-btn admin-edit" onclick="editProduct(${p.id})">✏️ ویرایش</button><button class="admin-action-btn admin-delete" onclick="deleteProduct(${p.id})">🗑️ حذف</button></td></tr>`).join('')}</tbody>
+</table>
+</div>
+
+<div class="admin-section" id="tab-content">
+<div class="content-editor">
+<h3 style="margin-bottom:1.5rem">📝 ویرایش محتوای سایت</h3>
+<div class="editor-field"><label>نام فروشگاه</label><input type="text" id="editSiteName" value="${siteSettings.name}"></div>
+<div class="editor-field"><label>عنوان بنر</label><input type="text" id="editHeroTitle" value="${siteSettings.heroTitle}"></div>
+<div class="editor-field"><label>زیرنویس بنر</label><input type="text" id="editHeroSubtitle" value="${siteSettings.heroSubtitle}"></div>
+<div class="editor-field"><label>برچسب بنر</label><input type="text" id="editHeroBadge" value="${siteSettings.heroBadge}"></div>
+<div class="editor-field"><label>شماره تماس</label><input type="text" id="editPhone" value="${siteSettings.phone}"></div>
+<div class="editor-field"><label>آدرس</label><input type="text" id="editAddress" value="${siteSettings.address}"></div>
+<div class="editor-field"><label>شهر</label><input type="text" id="editCity" value="${siteSettings.city}"></div>
+<div class="editor-field"><label>اینستاگرام</label><input type="text" id="editInsta" value="${siteSettings.instagram}"></div>
+<button class="admin-btn" onclick="saveContentSettings()">💾 ذخیره</button>
+</div>
+</div>
+
+<div class="admin-section" id="tab-categories">
+<div class="content-editor">
+<h3 style="margin-bottom:1rem">🏷️ مدیریت دسته‌بندی‌ها</h3>
+<div class="category-manager" id="categoryList">
+${categories.map((c,i)=>`<div class="category-tag">${c.icon} ${c.name} <button onclick="deleteCategory(${i})">×</button></div>`).join('')}
+</div>
+<div class="add-cat-form">
+<input type="text" id="newCatName" placeholder="نام دسته">
+<input type="text" id="newCatIcon" placeholder="🍖" maxlength="2" style="width:100px">
+<button class="admin-btn" style="width:auto;padding:0.6rem 1.5rem" onclick="addCategory()">➕ افزودن</button>
+</div>
+</div>
+</div>
+
+<div class="admin-section" id="tab-orders">
+<div class="content-editor">
+<h3 style="margin-bottom:1rem">📋 سفارشات</h3>
+${orders.length===0?'<p style="color:#565959;text-align:center;padding:2rem">هنوز سفارشی ثبت نشده</p>':
+`<table class="admin-table" style="width:100%;margin:0">
+<thead><tr><th>شناسه</th><th>تاریخ</th><th>محصولات</th><th>جمع</th><th>وضعیت</th></tr></thead>
+<tbody>${orders.map(o=>`<tr><td>#${o.id.toString().slice(-6)}</td><td>${o.date}</td><td>${o.items.length} مورد</td><td>${formatPrice(o.total)}</td><td>${o.status==='pending'?'⏳ در انتظار':'✅ تکمیل'}</td></tr>`).join('')}</tbody>
+</table>`}
+</div>
+</div>
+
+<div class="admin-section" id="tab-settings">
+<div class="content-editor">
+<h3 style="margin-bottom:1.5rem">⚙️ تنظیمات</h3>
+<div class="editor-field"><label>رمز عبور جدید</label><input type="password" id="newAdminPass" placeholder="حداقل ۴ کاراکتر"></div>
+<div class="editor-field"><label>تکرار رمز</label><input type="password" id="confirmAdminPass" placeholder="تکرار کنید"></div>
+<button class="admin-btn" onclick="changePassword()">🔐 تغییر رمز</button>
+</div>
+</div>
+
+<div class="admin-section" id="tab-backup">
+<div class="content-editor">
+<h3 style="margin-bottom:1rem">💾 خروجی داده‌ها</h3>
+<div class="json-export" id="jsonOutput" style="min-height:100px">برای تولید خروجی کلیک کنید</div>
+<button class="admin-btn" onclick="generateBackup()" style="margin-top:1rem">🔄 تولید</button>
+<button class="admin-btn" onclick="downloadBackup()" style="margin-top:0.5rem;background:#232f3e">📥 دانلود</button>
+</div>
+</div>
+
+</div>`;
+
+    if(editingProductId){
+        const p = products.find(x => x.id === editingProductId);
+        if(p){
+            document.getElementById('newName').value = p.name;
+            document.getElementById('newPrice').value = p.price;
+            document.getElementById('newOldPrice').value = p.original_price;
+            document.getElementById('newCat').value = p.category;
+            document.getElementById('newAnimal').value = p.animal;
+            document.getElementById('newImage').value = p.image;
+            document.getElementById('newBadge').value = p.badge || '';
+            document.getElementById('newRating').value = p.rating;
+            document.getElementById('newDesc').value = p.description;
+        }
+    }
+}
+
+function switchAdminTab(tabName, btn){
+    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + tabName).classList.add('active');
+}
+
+function addProduct(){
+    const name=document.getElementById('newName').value;
+    const price=parseInt(document.getElementById('newPrice').value);
+    const oldPrice=parseInt(document.getElementById('newOldPrice').value)||price;
+    const cat=document.getElementById('newCat').value;
+    const animal=document.getElementById('newAnimal').value;
+    const image=document.getElementById('newImage').value||'🐾';
+    const badge=document.getElementById('newBadge').value||null;
+    const rating=parseFloat(document.getElementById('newRating').value)||5;
+    const desc=document.getElementById('newDesc').value||'';
+    if(!name||!price){alert('❌ نام و قیمت را وارد کنید');return;}
+    const newId=products.length>0?Math.max(...products.map(p=>p.id))+1:1;
+    products.push({id:newId,name,price,original_price:oldPrice,image,category:cat,animal,description:desc,store:siteSettings.name,link:'#',badge,rating,reviews:0,prime:true,delivery:'فردا'});
+    saveProducts();
+    alert('✅ محصول اضافه شد!');
+    editingProductId = null;
+    showAdminDashboard();
+}
+
+function editProduct(id){
+    editingProductId = id;
+    showAdminDashboard();
+}
+
+function updateProduct(){
+    const p = products.find(x => x.id === editingProductId);
+    if(!p) return;
+    p.name = document.getElementById('newName').value;
+    p.price = parseInt(document.getElementById('newPrice').value);
+    p.original_price = parseInt(document.getElementById('newOldPrice').value) || p.price;
+    p.category = document.getElementById('newCat').value;
+    p.animal = document.getElementById('newAnimal').value;
+    p.image = document.getElementById('newImage').value || '🐾';
+    p.badge = document.getElementById('newBadge').value || null;
+    p.rating = parseFloat(document.getElementById('newRating').value) || 5;
+    p.description = document.getElementById('newDesc').value || '';
+    saveProducts();
+    alert('✅ محصول ویرایش شد!');
+    editingProductId = null;
+    showAdminDashboard();
+}
+
+function cancelEdit(){
+    editingProductId = null;
+    showAdminDashboard();
+}
+
+function deleteProduct(id){
+    if(!confirm('آیا از حذف مطمئنید؟'))return;
+    products=products.filter(p=>p.id!==id);
+    saveProducts();
+    showAdminDashboard();
+}
+
+function saveContentSettings(){
+    siteSettings.name = document.getElementById('editSiteName').value || siteSettings.name;
+    siteSettings.heroTitle = document.getElementById('editHeroTitle').value;
+    siteSettings.heroSubtitle = document.getElementById('editHeroSubtitle').value;
+    siteSettings.heroBadge = document.getElementById('editHeroBadge').value;
+    siteSettings.phone = document.getElementById('editPhone').value;
+    siteSettings.address = document.getElementById('editAddress').value;
+    siteSettings.city = document.getElementById('editCity').value;
+    siteSettings.instagram = document.getElementById('editInsta').value;
+    saveSettings();
+    updateSiteContent();
+    alert('✅ تنظیمات ذخیره شد!');
+}
+
+function addCategory(){
+    const name = document.getElementById('newCatName').value;
+    const icon = document.getElementById('newCatIcon').value || '📦';
+    if(!name){alert('❌ نام را وارد کنید');return;}
+    if(categories.find(c => c.name === name)){alert('❌ قبلاً وجود دارد');return;}
+    categories.push({name, icon});
+    saveCategories();
+    updateCategorySelects();
+    showAdminDashboard();
+    setTimeout(() => document.querySelector('[onclick*="categories"]').click(), 100);
+}
+
+function deleteCategory(index){
+    if(!confirm('آیا از حذف مطمئنید؟'))return;
+    categories.splice(index, 1);
+    saveCategories();
+    updateCategorySelects();
+    showAdminDashboard();
+    setTimeout(() => document.querySelector('[onclick*="categories"]').click(), 100);
+}
+
+function changePassword(){
+    const newPass = document.getElementById('newAdminPass').value;
+    const confirmPass = document.getElementById('confirmAdminPass').value;
+    if(!newPass || newPass.length < 4){alert('❌ حداقل ۴ کاراکتر');return;}
+    if(newPass !== confirmPass){alert('❌ رمزها یکی نیستند');return;}
+    siteSettings.adminPassword = newPass;
+    saveSettings();
+    alert('✅ رمز تغییر کرد!');
+    document.getElementById('newAdminPass').value = '';
+    document.getElementById('confirmAdminPass').value = '';
+}
+
+function generateBackup(){
+    const data = {settings:siteSettings,categories:categories,products:products,orders:orders,exportDate:new Date().toISOString()};
+    document.getElementById('jsonOutput').textContent = JSON.stringify(data, null, 2);
+}
+
+function downloadBackup(){
+    const data = {settings:siteSettings,categories:categories,products:products,orders:orders,exportDate:new Date().toISOString()};
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `petshopazad_backup_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+}
+
+function filterCategory(c){currentFilter.category=c;showProducts()}
+function filterAnimal(a){currentFilter.animal=a;showProducts()}
+function applyPrice(){currentFilter.minPrice=document.getElementById('minP').value;currentFilter.maxPrice=document.getElementById('maxP').value;showProducts()}
+function doSearch(){currentFilter.search=document.getElementById('searchInput').value;showProducts()}
+function sortProducts(type){
+    if(type==='price-low')products.sort((a,b)=>a.price-b.price);
+    if(type==='price-high')products.sort((a,b)=>b.price-a.price);
+    if(type==='newest')products.sort((a,b)=>b.id-a.id);
+    showProducts();
+}
+function toggleSidebar(){const s=document.getElementById('sidebar');if(s)s.style.display=s.style.display==='none'?'block':'none'}
+
+init();
+</script>
+</body>
+</html>
